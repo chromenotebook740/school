@@ -6,66 +6,66 @@
     DRAFT: "nyps_forms_draft_v1"
   };
 
-  const TEMPLATE_PATH = "./NYPS.pdf";
+  const TEMPLATE_PATH = "./NYPS.pdf?v=3";
 
   /**
    * Exact vector coordinates (PDF points on NYPS.pdf 594.96 x 841.92 A4 portrait)
    * parsed directly from NYPS.pdf's content stream for Top Half (slot 0) and
-   * Bottom Half (slot 1), placing text cleanly 2.5pt above every dotted line.
+   * Bottom Half (slot 1), placing text cleanly ~3.1pt above every dotted line.
    */
   const FORM_LAYOUTS = [
     // Slot 0: Top Half
     {
       rotateDeg: 0,
       fields: {
-        name:          { x: 82,  y: 741.3, maxWidth: 462, fontSize: 10 },
-        className:     { x: 83,  y: 718.8, maxWidth: 218, fontSize: 10 },
-        gender:        { x: 356, y: 718.8, maxWidth: 188, fontSize: 10 },
-        fatherName:    { x: 121, y: 696.3, maxWidth: 180, fontSize: 10 },
-        fatherPhone:   { x: 367, y: 696.3, maxWidth: 177, fontSize: 10 },
-        fatherQual:    { x: 161, y: 673.8, maxWidth: 140, fontSize: 10 },
-        fatherOcc:     { x: 373, y: 673.8, maxWidth: 171, fontSize: 10 },
-        motherName:    { x: 124, y: 651.3, maxWidth: 177, fontSize: 10 },
-        motherPhone:   { x: 367, y: 651.3, maxWidth: 177, fontSize: 10 },
-        motherQual:    { x: 161, y: 628.0, maxWidth: 140, fontSize: 10 },
-        motherOcc:     { x: 373, y: 628.0, maxWidth: 171, fontSize: 10 },
-        address:       { x: 95,  y: 605.5, maxWidth: 449, fontSize: 10 },
-        currentSchool: { x: 165, y: 583.0, maxWidth: 379, fontSize: 10 }
+        name:          { x: 82,  y: 742.0, maxWidth: 462, fontSize: 10 },
+        className:     { x: 83,  y: 719.5, maxWidth: 218, fontSize: 10 },
+        gender:        { x: 356, y: 719.5, maxWidth: 188, fontSize: 10 },
+        fatherName:    { x: 121, y: 697.0, maxWidth: 180, fontSize: 10 },
+        fatherPhone:   { x: 367, y: 697.0, maxWidth: 177, fontSize: 10 },
+        fatherQual:    { x: 161, y: 674.5, maxWidth: 140, fontSize: 10 },
+        fatherOcc:     { x: 373, y: 674.5, maxWidth: 171, fontSize: 10 },
+        motherName:    { x: 124, y: 652.0, maxWidth: 177, fontSize: 10 },
+        motherPhone:   { x: 367, y: 652.0, maxWidth: 177, fontSize: 10 },
+        motherQual:    { x: 161, y: 628.7, maxWidth: 140, fontSize: 10 },
+        motherOcc:     { x: 373, y: 628.7, maxWidth: 171, fontSize: 10 },
+        address:       { x: 95,  y: 606.2, maxWidth: 449, fontSize: 10 },
+        currentSchool: { x: 165, y: 583.7, maxWidth: 379, fontSize: 10 }
       },
       expectations: {
-        singleLine: { x: 50, y: 538.8, maxWidth: 494, fontSize: 9.5 },
-        twoLines:   { x1: 50, y1: 538.8, maxWidth1: 494, x2: 50, y2: 523.0, maxWidth2: 494, fontSize: 9.5 }
+        singleLine: { x: 50, y: 539.4, maxWidth: 494, fontSize: 9.5 },
+        twoLines:   { x1: 50, y1: 539.4, maxWidth1: 494, x2: 50, y2: 523.6, maxWidth2: 494, fontSize: 9.5 }
       },
       remarks: {
-        singleLine: { x: 98, y: 504.3, maxWidth: 446, fontSize: 9.5 },
-        twoLines:   { x1: 98, y1: 504.3, maxWidth1: 446, x2: 50, y2: 482.5, maxWidth2: 494, fontSize: 9.5 }
+        singleLine: { x: 98, y: 504.9, maxWidth: 446, fontSize: 9.5 },
+        twoLines:   { x1: 98, y1: 504.9, maxWidth1: 446, x2: 50, y2: 483.1, maxWidth2: 494, fontSize: 9.5 }
       }
     },
     // Slot 1: Bottom Half
     {
       rotateDeg: 0,
       fields: {
-        name:          { x: 82,  y: 298.8, maxWidth: 462, fontSize: 10 },
-        className:     { x: 83,  y: 276.3, maxWidth: 218, fontSize: 10 },
-        gender:        { x: 356, y: 276.3, maxWidth: 188, fontSize: 10 },
-        fatherName:    { x: 121, y: 253.8, maxWidth: 180, fontSize: 10 },
-        fatherPhone:   { x: 367, y: 253.8, maxWidth: 177, fontSize: 10 },
-        fatherQual:    { x: 161, y: 230.5, maxWidth: 140, fontSize: 10 },
-        fatherOcc:     { x: 373, y: 230.5, maxWidth: 171, fontSize: 10 },
-        motherName:    { x: 124, y: 208.0, maxWidth: 177, fontSize: 10 },
-        motherPhone:   { x: 367, y: 208.0, maxWidth: 177, fontSize: 10 },
-        motherQual:    { x: 161, y: 185.5, maxWidth: 140, fontSize: 10 },
-        motherOcc:     { x: 373, y: 185.5, maxWidth: 171, fontSize: 10 },
-        address:       { x: 95,  y: 163.0, maxWidth: 449, fontSize: 10 },
-        currentSchool: { x: 165, y: 140.5, maxWidth: 379, fontSize: 10 }
+        name:          { x: 82,  y: 299.5, maxWidth: 462, fontSize: 10 },
+        className:     { x: 83,  y: 277.0, maxWidth: 218, fontSize: 10 },
+        gender:        { x: 356, y: 277.0, maxWidth: 188, fontSize: 10 },
+        fatherName:    { x: 121, y: 254.5, maxWidth: 180, fontSize: 10 },
+        fatherPhone:   { x: 367, y: 254.5, maxWidth: 177, fontSize: 10 },
+        fatherQual:    { x: 161, y: 231.2, maxWidth: 140, fontSize: 10 },
+        fatherOcc:     { x: 373, y: 231.2, maxWidth: 171, fontSize: 10 },
+        motherName:    { x: 124, y: 208.7, maxWidth: 177, fontSize: 10 },
+        motherPhone:   { x: 367, y: 208.7, maxWidth: 177, fontSize: 10 },
+        motherQual:    { x: 161, y: 186.2, maxWidth: 140, fontSize: 10 },
+        motherOcc:     { x: 373, y: 186.2, maxWidth: 171, fontSize: 10 },
+        address:       { x: 95,  y: 163.7, maxWidth: 449, fontSize: 10 },
+        currentSchool: { x: 165, y: 141.2, maxWidth: 379, fontSize: 10 }
       },
       expectations: {
-        singleLine: { x: 50, y: 95.5, maxWidth: 494, fontSize: 9.5 },
-        twoLines:   { x1: 50, y1: 95.5, maxWidth1: 494, x2: 50, y2: 80.5, maxWidth2: 494, fontSize: 9.5 }
+        singleLine: { x: 50, y: 96.2, maxWidth: 494, fontSize: 9.5 },
+        twoLines:   { x1: 50, y1: 96.2, maxWidth1: 494, x2: 50, y2: 81.2, maxWidth2: 494, fontSize: 9.5 }
       },
       remarks: {
-        singleLine: { x: 98, y: 61.0, maxWidth: 446, fontSize: 9.5 },
-        twoLines:   { x1: 98, y1: 61.0, maxWidth1: 446, x2: 50, y2: 40.0, maxWidth2: 494, fontSize: 9.5 }
+        singleLine: { x: 98, y: 61.7, maxWidth: 446, fontSize: 9.5 },
+        twoLines:   { x1: 98, y1: 61.7, maxWidth1: 446, x2: 50, y2: 40.7, maxWidth2: 494, fontSize: 9.5 }
       }
     }
   ];
