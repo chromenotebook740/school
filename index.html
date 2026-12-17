@@ -3,218 +3,367 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#142d5c" />
-  <title>NEW YASHODA PUBLIC SCHOOL, HISAR - SURVEY FORM</title>
+  <meta name="theme-color" content="#0B3C5D" />
+  <title>NEW YASHODA PUBLIC SCHOOL, HISAR — Survey Form Portal</title>
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="./style.css?v=3" />
+  <link rel="stylesheet" href="./style.css?v=5" />
   <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
-  <script src="./script.js?v=3" defer></script>
+  <script src="./script.js?v=5" defer></script>
 </head>
 <body>
-  <div class="app">
-    <header class="top-bar">
-      <div class="top-bar-inner">
-        <div class="school-title">
-          <h1>NEW YASHODA PUBLIC SCHOOL, HISAR</h1>
-          <p>SURVEY FORM</p>
+  <div class="portal-shell">
+    <!-- Subtle Tricolor Official Top Strip -->
+    <div class="tricolor-strip" aria-hidden="true"></div>
+
+    <!-- Official Deep Navy Header Bar -->
+    <header class="portal-header">
+      <div class="header-inner">
+        <div class="portal-identity">
+          <div class="portal-emblem" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"></path>
+              <path d="M8 11h8"></path>
+              <path d="M12 7v10"></path>
+            </svg>
+          </div>
+          <div class="portal-titles">
+            <h1>NEW YASHODA PUBLIC SCHOOL, HISAR</h1>
+            <p>SURVEY FORM — OFFICIAL DATA ENTRY PORTAL</p>
+          </div>
         </div>
-        <div class="counter-pill" id="formCounter" role="status" aria-live="polite">
-          Form 1 of 2
+
+        <div class="header-status">
+          <div id="queueStatusPill" class="queue-status-pill" role="status" aria-live="polite">
+            A4 Sheet Queue: 0 / 2
+          </div>
         </div>
       </div>
     </header>
 
-    <main class="container">
-      <form id="surveyForm" class="card" novalidate>
-        <div class="field">
-          <label for="name">Name <span class="req">*</span></label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            autocomplete="name"
-            autocapitalize="words"
-            enterkeyhint="next"
-            required
-          />
-          <span class="error-msg" id="nameError" hidden>Please enter Name.</span>
+    <main class="portal-main">
+      <!-- GitHub Sync Status & Collapsible Admin Backup Settings -->
+      <section class="portal-bar" aria-label="Archive Sync and Admin Backup">
+        <div class="sync-row">
+          <div class="sync-left">
+            <span class="sync-label">Archive Status:</span>
+            <span id="githubSyncBadge" class="sync-badge neutral">GitHub backup not configured</span>
+          </div>
+          <div class="sync-actions">
+            <button type="button" id="retrySyncBtn" class="btn-portal-xs" hidden>Retry Sync</button>
+            <button
+              type="button"
+              id="toggleAdminBtn"
+              class="btn-portal-outline-xs"
+              aria-expanded="false"
+              aria-controls="adminSettingsPanel"
+            >
+              Admin Backup Settings (GitHub)
+            </button>
+          </div>
         </div>
 
-        <div class="row-2">
-          <div class="field">
-            <label for="className">Class</label>
+        <div id="adminSettingsPanel" class="admin-panel" hidden>
+          <div class="admin-panel-head">
+            <div>
+              <h2>GitHub Permanent Backup Configuration</h2>
+              <p>Saved locally in this browser only. Records append to <code>records/NYPS_Permanent_Records.txt</code> and never delete existing entries.</p>
+            </div>
+          </div>
+
+          <div class="admin-grid">
+            <div class="form-field">
+              <label for="ghOwner">GitHub Username / Owner <span class="req">*</span></label>
+              <input type="text" id="ghOwner" placeholder="e.g. nyps-hisar" autocomplete="off" />
+            </div>
+
+            <div class="form-field">
+              <label for="ghRepo">Repository Name <span class="req">*</span></label>
+              <input type="text" id="ghRepo" placeholder="e.g. nyps-survey-archive" autocomplete="off" />
+            </div>
+
+            <div class="form-field">
+              <label for="ghBranch">Branch</label>
+              <input type="text" id="ghBranch" value="main" placeholder="main" autocomplete="off" />
+            </div>
+
+            <div class="form-field">
+              <label for="ghToken">Fine-Grained PAT (Contents: Read &amp; Write) <span class="req">*</span></label>
+              <div class="token-wrap">
+                <input type="password" id="ghToken" placeholder="github_pat_..." autocomplete="off" />
+                <button type="button" id="toggleTokenVisBtn" class="btn-token-vis" aria-label="Show or hide token">Show</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-footer">
+            <span id="adminConfigMsg" class="admin-msg" role="status" aria-live="polite"></span>
+            <div class="admin-btns">
+              <button type="button" id="testGithubBtn" class="btn-portal-outline-sm">Test Connection</button>
+              <button type="button" id="saveGithubBtn" class="btn-portal-navy-sm">Save GitHub Settings</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Official Survey Entry Form Card -->
+      <section class="portal-card" aria-labelledby="formSectionTitle">
+        <div class="card-header">
+          <div class="card-header-left">
+            <h2 id="formSectionTitle">Student Survey Entry Form</h2>
+            <span id="slotHint" class="slot-hint">Next A4 Slot: Page 1 — Top Half</span>
+          </div>
+          <span class="mandatory-note"><span class="req">*</span> Mandatory Fields</span>
+        </div>
+
+        <form id="surveyForm" class="gov-form" novalidate>
+          <!-- 1. Name (Full Width) -->
+          <div class="form-field span-2">
+            <label for="name">1. Name <span class="req">*</span></label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              autocomplete="name"
+              autocapitalize="words"
+              enterkeyhint="next"
+              maxlength="90"
+              required
+            />
+            <span class="field-error" id="errorName" hidden></span>
+          </div>
+
+          <!-- 2. Class & 3. Gender -->
+          <div class="form-field">
+            <label for="className">2. Class <span class="req">*</span></label>
             <input
               type="text"
               id="className"
               name="className"
               autocapitalize="characters"
               enterkeyhint="next"
+              maxlength="40"
+              required
             />
+            <span class="field-error" id="errorClassName" hidden></span>
           </div>
 
-          <div class="field">
-            <span class="label" id="genderLabel">Gender</span>
-            <div class="gender-group" role="radiogroup" aria-labelledby="genderLabel">
-              <label class="gender-option">
+          <div class="form-field">
+            <span class="field-label" id="genderLabel">3. Gender <span class="req">*</span></span>
+            <div class="gender-radios" role="radiogroup" aria-labelledby="genderLabel">
+              <label class="radio-box">
                 <input type="radio" name="gender" value="F" />
                 <span>F</span>
               </label>
-              <label class="gender-option">
+              <label class="radio-box">
                 <input type="radio" name="gender" value="M" />
                 <span>M</span>
               </label>
             </div>
+            <span class="field-error" id="errorGender" hidden></span>
           </div>
-        </div>
 
-        <div class="field">
-          <label for="fatherName">Father's Name</label>
-          <input
-            type="text"
-            id="fatherName"
-            name="fatherName"
-            autocapitalize="words"
-            enterkeyhint="next"
-          />
-        </div>
+          <!-- 4. Father's Name & 5. Phone No (Father's) -->
+          <div class="form-field">
+            <label for="fatherName">4. Father's Name <span class="req">*</span></label>
+            <input
+              type="text"
+              id="fatherName"
+              name="fatherName"
+              autocapitalize="words"
+              enterkeyhint="next"
+              maxlength="60"
+              required
+            />
+            <span class="field-error" id="errorFatherName" hidden></span>
+          </div>
 
-        <div class="field">
-          <label for="fatherPhone">Phone No <span class="hint">(Father's)</span></label>
-          <input
-            type="tel"
-            id="fatherPhone"
-            name="fatherPhone"
-            inputmode="numeric"
-            maxlength="18"
-            enterkeyhint="next"
-          />
-        </div>
+          <div class="form-field">
+            <label for="fatherPhone">5. Phone No <span class="sub-lbl">(Father's)</span></label>
+            <input
+              type="tel"
+              id="fatherPhone"
+              name="fatherPhone"
+              inputmode="numeric"
+              pattern="[0-9]{10}"
+              maxlength="10"
+              placeholder="10-digit mobile number"
+              enterkeyhint="next"
+            />
+            <span class="field-error" id="errorFatherPhone" hidden></span>
+          </div>
 
-        <div class="field">
-          <label for="fatherQual">Academic Qualification <span class="hint">(Father's)</span></label>
-          <input
-            type="text"
-            id="fatherQual"
-            name="fatherQual"
-            enterkeyhint="next"
-          />
-        </div>
+          <!-- 6. Academic Qualification (Father's) & 7. Occupation (Father's) -->
+          <div class="form-field">
+            <label for="fatherQual">6. Academic Qualification <span class="sub-lbl">(Father's)</span></label>
+            <input
+              type="text"
+              id="fatherQual"
+              name="fatherQual"
+              enterkeyhint="next"
+              maxlength="45"
+            />
+          </div>
 
-        <div class="field">
-          <label for="fatherOcc">Occupation <span class="hint">(Father's)</span></label>
-          <input
-            type="text"
-            id="fatherOcc"
-            name="fatherOcc"
-            autocapitalize="words"
-            enterkeyhint="next"
-          />
-        </div>
+          <div class="form-field">
+            <label for="fatherOcc">7. Occupation <span class="sub-lbl">(Father's)</span></label>
+            <input
+              type="text"
+              id="fatherOcc"
+              name="fatherOcc"
+              autocapitalize="words"
+              enterkeyhint="next"
+              maxlength="45"
+            />
+          </div>
 
-        <div class="field">
-          <label for="motherName">Mother's Name</label>
-          <input
-            type="text"
-            id="motherName"
-            name="motherName"
-            autocapitalize="words"
-            enterkeyhint="next"
-          />
-        </div>
+          <!-- 8. Mother's Name & 9. Phone No (Mother's) -->
+          <div class="form-field">
+            <label for="motherName">8. Mother's Name</label>
+            <input
+              type="text"
+              id="motherName"
+              name="motherName"
+              autocapitalize="words"
+              enterkeyhint="next"
+              maxlength="60"
+            />
+          </div>
 
-        <div class="field">
-          <label for="motherPhone">Phone No <span class="hint">(Mother's)</span></label>
-          <input
-            type="tel"
-            id="motherPhone"
-            name="motherPhone"
-            inputmode="numeric"
-            maxlength="18"
-            enterkeyhint="next"
-          />
-        </div>
+          <div class="form-field">
+            <label for="motherPhone">9. Phone No <span class="sub-lbl">(Mother's)</span></label>
+            <input
+              type="tel"
+              id="motherPhone"
+              name="motherPhone"
+              inputmode="numeric"
+              pattern="[0-9]{10}"
+              maxlength="10"
+              placeholder="10-digit mobile number"
+              enterkeyhint="next"
+            />
+            <span class="field-error" id="errorMotherPhone" hidden></span>
+          </div>
 
-        <div class="field">
-          <label for="motherQual">Academic Qualification <span class="hint">(Mother's)</span></label>
-          <input
-            type="text"
-            id="motherQual"
-            name="motherQual"
-            enterkeyhint="next"
-          />
-        </div>
+          <!-- 10. Academic Qualification (Mother's) & 11. Occupation (Mother's) -->
+          <div class="form-field">
+            <label for="motherQual">10. Academic Qualification <span class="sub-lbl">(Mother's)</span></label>
+            <input
+              type="text"
+              id="motherQual"
+              name="motherQual"
+              enterkeyhint="next"
+              maxlength="45"
+            />
+          </div>
 
-        <div class="field">
-          <label for="motherOcc">Occupation <span class="hint">(Mother's)</span></label>
-          <input
-            type="text"
-            id="motherOcc"
-            name="motherOcc"
-            autocapitalize="words"
-            enterkeyhint="next"
-          />
-        </div>
+          <div class="form-field">
+            <label for="motherOcc">11. Occupation <span class="sub-lbl">(Mother's)</span></label>
+            <input
+              type="text"
+              id="motherOcc"
+              name="motherOcc"
+              autocapitalize="words"
+              enterkeyhint="next"
+              maxlength="45"
+            />
+          </div>
 
-        <div class="field">
-          <label for="address">Address</label>
-          <input
-            type="text"
-            id="address"
-            name="address"
-            autocomplete="street-address"
-            autocapitalize="words"
-            enterkeyhint="next"
-          />
-        </div>
+          <!-- 12. Address (Full Width) -->
+          <div class="form-field span-2">
+            <label for="address">12. Address</label>
+            <input
+              type="text"
+              id="address"
+              name="address"
+              autocomplete="street-address"
+              autocapitalize="words"
+              enterkeyhint="next"
+              maxlength="110"
+            />
+          </div>
 
-        <div class="field">
-          <label for="currentSchool">Current School/Position</label>
-          <input
-            type="text"
-            id="currentSchool"
-            name="currentSchool"
-            autocapitalize="words"
-            enterkeyhint="next"
-          />
-        </div>
+          <!-- 13. Current School/Position (Full Width) -->
+          <div class="form-field span-2">
+            <label for="currentSchool">13. Current School/Position</label>
+            <input
+              type="text"
+              id="currentSchool"
+              name="currentSchool"
+              autocapitalize="words"
+              enterkeyhint="next"
+              maxlength="95"
+            />
+          </div>
 
-        <div class="field">
-          <label for="expectations">What kind of school education do you want for your child (Expectations from school)</label>
-          <textarea
-            id="expectations"
-            name="expectations"
-            rows="2"
-          ></textarea>
-        </div>
+          <!-- 14. Expectations from school (Full Width, 2 lines max) -->
+          <div class="form-field span-2">
+            <label for="expectations">14. What kind of school education do you want for your child (Expectations from school)</label>
+            <textarea
+              id="expectations"
+              name="expectations"
+              rows="2"
+              maxlength="200"
+            ></textarea>
+            <div class="field-meta">
+              <span id="expectationsFit" class="fit-note">Fits inside printed 2-line box</span>
+              <span id="expectationsLen" class="len-note">0 / 200</span>
+            </div>
+          </div>
 
-        <div class="field">
-          <label for="remarks">Remarks</label>
-          <textarea
-            id="remarks"
-            name="remarks"
-            rows="2"
-          ></textarea>
-        </div>
+          <!-- 15. Remarks (Full Width, 2 lines max) -->
+          <div class="form-field span-2">
+            <label for="remarks">15. Remarks</label>
+            <textarea
+              id="remarks"
+              name="remarks"
+              rows="2"
+              maxlength="190"
+            ></textarea>
+            <div class="field-meta">
+              <span id="remarksFit" class="fit-note">Fits inside printed 2-line box</span>
+              <span id="remarksLen" class="len-note">0 / 190</span>
+            </div>
+          </div>
 
-        <div class="form-actions">
-          <button type="submit" id="saveBtn" class="btn btn-primary">Add / Save Form</button>
-          <button type="button" id="cancelEditBtn" class="btn btn-secondary" hidden>Cancel</button>
-        </div>
-      </form>
-
-      <section id="savedSection" class="card saved-card" hidden aria-label="Saved Forms">
-        <div class="saved-header">
-          <h2 id="savedHeading">Saved Forms</h2>
-          <span id="pageSummary" class="page-summary"></span>
-        </div>
-        <div id="savedList" class="saved-list"></div>
+          <!-- Form Action Bar -->
+          <div class="form-submit-row span-2">
+            <button type="submit" id="saveBtn" class="btn btn-primary">Save &amp; Add to A4 Sheet</button>
+            <button type="button" id="cancelEditBtn" class="btn btn-secondary" hidden>Cancel Edit</button>
+          </div>
+        </form>
       </section>
 
-      <div class="output-actions">
-        <button type="button" id="downloadPdfBtn" class="btn btn-dark" disabled>Download PDF</button>
-        <button type="button" id="printPdfBtn" class="btn btn-outline" disabled>Print PDF</button>
-      </div>
+      <!-- Local A4 Print Queue Section -->
+      <section id="queueSection" class="portal-card" hidden aria-labelledby="queueTitle">
+        <div class="card-header">
+          <div class="card-header-left">
+            <h2 id="queueTitle">A4 Print Queue (<span id="queueCountText">0</span>)</h2>
+            <span id="queuePagesSummary" class="slot-hint"></span>
+          </div>
+          <button type="button" id="clearQueueBtn" class="btn-danger-xs">Clear Queue</button>
+        </div>
+
+        <p class="queue-notice">
+          Removing or clearing entries here only clears the local A4 print queue. Permanent records in GitHub remain untouched.
+        </p>
+
+        <div id="savedList" class="queue-list"></div>
+      </section>
+
+      <!-- Output Actions Bar -->
+      <section class="portal-card output-card" aria-label="PDF Export and Print Actions">
+        <div class="output-grid">
+          <button type="button" id="downloadPdfBtn" class="btn btn-navy" disabled>Download PDF</button>
+          <button type="button" id="printPdfBtn" class="btn btn-outline" disabled>Print PDF</button>
+          <button type="button" id="archivePdfBtn" class="btn btn-archive" disabled>Save PDF Copy to GitHub</button>
+        </div>
+        <p id="pdfArchiveStatus" class="archive-status-line" hidden></p>
+      </section>
     </main>
+
+    <footer class="portal-footer">
+      <span>NEW YASHODA PUBLIC SCHOOL, HISAR • Official A4 Survey Utility</span>
+    </footer>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
